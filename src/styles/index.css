@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        @apply box-border;
+    }
+
+    body {
+        @apply font-sans bg-gray-50 text-gray-900 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold tracking-tight;
+    }
+}
+
+@layer components {
+    .card-shadow {
+        box-shadow: 0 1px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-shadow:hover {
+        box-shadow: 0 2px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .swiggy-gradient {
+        background: linear-gradient(90deg, #fc8019 0%, #f15700 100%);
+    }
+
+    .swiggy-text-gradient {
+        background: linear-gradient(90deg, #fc8019 0%, #f15700 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Custom button styles */
+    .btn-primary {
+        @apply bg-swiggy-orange text-white font-semibold py-3 px-6 rounded-lg hover:bg-orange-600 transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg;
+    }
+
+    .btn-secondary {
+        @apply bg-white text-swiggy-orange border border-swiggy-orange font-semibold py-3 px-6 rounded-lg hover:bg-orange-50 transition-all duration-200 active:scale-95;
+    }
+
+    /* Input styles */
+    .input-primary {
+        @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-swiggy-orange focus:border-transparent transition-all duration-200 placeholder-gray-400;
+    }
+
+    /* Card styles */
+    .restaurant-card {
+        @apply bg-white rounded-xl overflow-hidden card-shadow hover:scale-[1.02] transition-all duration-300 cursor-pointer h-full border border-gray-100;
+    }
+
+    /* Badge styles */
+    .rating-badge {
+        @apply flex items-center bg-green-600 text-white px-2 py-1 rounded text-sm font-bold;
+    }
+
+    .offer-badge {
+        @apply bg-swiggy-orange text-white px-2 py-1 rounded text-xs font-semibold inline-block;
+    }
+
+    /* Tag styles */
+    .cuisine-tag {
+        @apply inline-flex items-center text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded mr-2 mb-2;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+}
